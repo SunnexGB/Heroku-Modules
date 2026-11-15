@@ -10,6 +10,8 @@
 # meta fhsdesc: Узнать id, Узнать ид, дата регистрации
 # meta developer: @H_SunMods
 
+_version_ = (1, 0, 1) # в последнее время я вообще забываю нумировать версии
+
 from herokutl.types import Message
 from .. import loader, utils
 
@@ -21,8 +23,8 @@ class Datereg(loader.Module):
         "usage": "<emoji document_id=5210952531676504517>❌</emoji> <b>Reply to user or specify ID / @username</b>",
         "not_found": "<emoji document_id=5210952531676504517>❌</emoji> <b>User not found</b>",
         "check_id": "Check ID",
-        "report": (
-            "<tg-emoji emoji-id=5359316344351270996>🫤</tg-emoji> <b>Telegram account age</b>\n\n"
+        "main_msg": (
+            "<tg-emoji emoji-id="5958376256788502078">⭐️</tg-emoji> <b>Telegram account age</b>\n\n"
             "<b>{name}</b>"
             "<tg-emoji emoji-id=5226513232549664618>🔢</tg-emoji> ID: <code>{user_id}</code>\n"
             "<tg-emoji emoji-id=5258105663359294787>🗓</tg-emoji> Estimated registration: <b>{date}</b>\n"
@@ -43,8 +45,8 @@ class Datereg(loader.Module):
         "usage": "<emoji document_id=5210952531676504517>❌</emoji> <b>Ответьте на сообщение пользователя или укажите ID / @username</b>",
         "not_found": "<emoji document_id=5210952531676504517>❌</emoji> <b>Пользователь не найден</b>",
         "check_id": "Проверить ID",
-        "report": (
-            "<tg-emoji emoji-id=5359316344351270996>🫤</tg-emoji> <b>Возраст Telegram аккаунта</b>\n\n"
+        "main_msg": (
+            "<tg-emoji emoji-id="5958376256788502078">⭐️</tg-emoji> <b>Возраст Telegram аккаунта</b>\n\n"
             "<b>{name}</b>"
             "<tg-emoji emoji-id=5226513232549664618>🔢</tg-emoji> ID: <code>{user_id}</code>\n"
             "<tg-emoji emoji-id=5258105663359294787>🗓</tg-emoji> Примерная регистрация: <b>{date}</b>\n"
@@ -88,7 +90,7 @@ class Datereg(loader.Module):
             for value, key in zip(self.datereg_lib.get_age(date), ("years", "months", "days"))
             if value
         ]
-        return self.strings("report").format(
+        return self.strings("main_msg").format(
             name=f"{name}\n" if name else "",
             user_id=user_id,
             date=date.strftime(self.date_format),
@@ -112,24 +114,31 @@ class Datereg(loader.Module):
         username = getattr(entity, "username", None)
         name = f"@{username}" if username else getattr(entity, "first_name", None)
         return self.get_data_placelders(entity.id, utils.escape_html(name) if name else None)
+
     @loader.command(doc_ru="- ответом / id / @username / узнать дату регестрации аккаунта")
     async def dateregcmd(self, message: Message):
-        '''- ответом / id / @username / get account registration date'''
+        '''- reply / id / @username / get account registration date'''
         get_id_raw = utils.get_args_raw(message)
         if not get_id_raw:
             reply = await message.get_reply_message()
             if reply:
                 get_id_raw = reply.sender_id
         if not get_id_raw:
-            await utils.answer(message, self.strings("usage"))
+            await utils.answer(
+                message,
+                self.strings("usage")
+            )
             return
         msg_get_id_raw = await self.args_handler(get_id_raw)
         if msg_get_id_raw is None:
-            await utils.answer(message, self.strings("not_found"))
+            await utils.answer(
+                message, 
+                self.strings("not_found")
+            )
             return
         await utils.answer(
-            message, 
-            msg_get_id_raw, 
+            message,
+            msg_get_id_raw,
             reply_markup=[
                 {
                     "text": self.strings("check_id"),
