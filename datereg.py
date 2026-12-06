@@ -46,7 +46,7 @@ class Datereg(loader.Module):
         "not_found": "<emoji document_id=5210952531676504517>❌</emoji> <b>Пользователь не найден</b>",
         "check_id": "Проверить ID",
         "main_msg": (
-            "<tg-emoji emoji-id="5958376256788502078">⭐️</tg-emoji> <b>Возраст Telegram аккаунта</b>\n\n"
+            "<tg-emoji emoji-id=5958376256788502078>⭐️</tg-emoji> <b>Возраст Telegram аккаунта</b>\n\n"
             "<b>{name}</b>"
             "<tg-emoji emoji-id=5226513232549664618>🔢</tg-emoji> ID: <code>{user_id}</code>\n"
             "<tg-emoji emoji-id=5258105663359294787>🗓</tg-emoji> Примерная регистрация: <b>{date}</b>\n"
