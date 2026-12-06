@@ -5,8 +5,8 @@
 # Modified: adapted for heroku module, 2026-10-11
 # See https://www.gnu.org/licenses/agpl-3.0.html
 
-#meta banner: https://r2.fakecrime.bio/uploads/a7ab74ea-dc88-439d-868d-3804778f0cd9.jpg
-#meta pic: https://r2.fakecrime.bio/uploads/a7ab74ea-dc88-439d-868d-3804778f0cd9.jpg
+#meta banner: https://github.com/SunnexGB/Heroku-Modules/blob/main/Assets/DateReg/DateReg.png?raw=true
+#meta pic: https://github.com/SunnexGB/Heroku-Modules/blob/main/Assets/DateReg/DateReg.png?raw=true
 # meta fhsdesc: Узнать id, Узнать ид, дата регистрации
 # meta developer: @H_SunMods
 
