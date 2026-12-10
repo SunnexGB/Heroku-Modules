@@ -5,8 +5,9 @@
 # requires: curl-cffi beautifulsoup4
 # meta banner: https://github.com/SunnexGB/Heroku-Modules/blob/main/Assets/dcdl/dcdl.png?raw=true
 # meta pic: https://github.com/SunnexGB/Heroku-Modules/blob/main/Assets/dcdl/dcdl.png?raw=true
-# meta fhsdesc: Узнать id, Узнать ид, дата регистрации
+# meta fhsdesc: Downloader, Porn, Загрузчик, порно, 18+
 # meta developer: @H_SunMods
+# scope: heroku_min 2.2.0
 
 # current version
 __version__ = (1, 0, 0)
@@ -50,6 +51,7 @@ def action(name, view=None):
 
 @loader.tds
 class dcdl(loader.Module):
+    """Adult video downloader..."""
     strings = {
         "name": "dcdl",
         "preview_win": """<blockquote><img src="{url}"/></blockquote>""",
@@ -253,6 +255,7 @@ class dcdl(loader.Module):
 
     @loader.command()
     async def dcdl(self, message):
+        """Open dl-panel"""
         await self.release_form()
         self.win = self.new_win()
         win = self.win
